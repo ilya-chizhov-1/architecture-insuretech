@@ -1,0 +1,305 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.6.1">
+  <diagram name="C4 Containers — OSAGO" id="c4-containers-osago">
+    <mxGraphModel dx="1299" dy="873" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;fillColor=#08427B;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;" value="&lt;b&gt;Клиент&lt;/b&gt;&lt;br&gt;[Person]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Клиент&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="200" x="620" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;" value="&lt;b&gt;InsureTech Web&lt;/b&gt;&lt;br&gt;[Container: JavaScript, React]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Веб-приложение InsureTech&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="280" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="client-info" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;" value="&lt;b&gt;client-info&lt;/b&gt;&lt;br&gt;[Container: Kotlin, SpringBoot]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Сервис для учёта клиентских данных&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="620" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="core-app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;" value="&lt;b&gt;core-app&lt;/b&gt;&lt;br&gt;[Container: Kotlin, SpringBoot]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Монолитное приложение:&lt;br&gt;- отображение продуктов&lt;br&gt;- оформление страховок&lt;br&gt;- оформление ОСАГО&lt;br&gt;- отображение оформленных&lt;/font&gt;" vertex="1">
+          <mxGeometry height="160" width="220" x="280" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-prod-agg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;" value="&lt;b&gt;ins-product-aggregator&lt;/b&gt;&lt;br&gt;[Container: Kotlin, SpringBoot]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Сервис интеграции со страховыми&lt;br&gt;компаниями для получения&lt;br&gt;продуктов и тарифов.&lt;br&gt;Предоставляет единый API.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="230" x="870" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="osago-agg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A75E;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;" value="&lt;b&gt;osago-aggregator&lt;/b&gt;&lt;br&gt;[Container: Kotlin, SpringBoot]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Отправка заявок ОСАГО&lt;br&gt;в страховые компании,&lt;br&gt;опрос решений,&lt;br&gt;стриминг результатов.&lt;br&gt;Без собственного хранилища.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="160" width="230" x="870" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-comp-set" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;" value="&lt;b&gt;ins-comp-settlement&lt;/b&gt;&lt;br&gt;[Container: Kotlin, SpringBoot]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Сервис взаиморасчётов&lt;br&gt;со страховыми компаниями&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="230" x="870" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#D4526E;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;size=15;boundedLbl=1;" value="&lt;b&gt;Apache Kafka&lt;/b&gt;&lt;br&gt;[Container: Event Broker]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Топики:&lt;br&gt;- products-updated&lt;br&gt;- insurance-policy-issued&lt;/font&gt;" vertex="1">
+          <mxGeometry height="130" width="230" x="580" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="core-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;size=15;boundedLbl=1;" value="&lt;b&gt;core-db&lt;/b&gt;&lt;br&gt;[Container: PostgreSQL]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;БД для хранения тарифов,&lt;br&gt;заявок клиентов.&lt;br&gt;&lt;b&gt;+ outbox table&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="130" width="210" x="70" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="settlement-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;size=15;boundedLbl=1;" value="&lt;b&gt;ins-comp-settlement-db&lt;/b&gt;&lt;br&gt;[Container: PostgreSQL]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;БД для хранения данных&lt;br&gt;об оформленных страховках&lt;br&gt;и взаиморасчётах&lt;/font&gt;" vertex="1">
+          <mxGeometry height="130" width="230" x="870" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="ci-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;size=15;boundedLbl=1;" value="&lt;b&gt;client-info-db&lt;/b&gt;&lt;br&gt;[Container: PostgreSQL]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;БД для хранения данных&lt;br&gt;клиентов: ФИО, контакты,&lt;br&gt;паспорт и пр.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="130" width="210" x="620" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="cdc-core" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6D0DE;fontColor=#333333;strokeColor=#AE4132;fontSize=12;fontFamily=Arial;align=center;verticalAlign=middle;dashed=1;" value="&lt;b&gt;CDC Connector&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;(Debezium)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="130" x="320" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;" value="&lt;b&gt;Платёжный сервис&lt;/b&gt;&lt;br&gt;[Software System]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Внешний платёжный сервис&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="20" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="partners" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;" value="&lt;b&gt;Системы партнёров&lt;/b&gt;&lt;br&gt;[Software System]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Системы партнёров,&lt;br&gt;интегрирующие страховые&lt;br&gt;услуги в свои продукты&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="20" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-companies" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=none;fontSize=13;fontFamily=Arial;align=center;verticalAlign=middle;" value="&lt;b&gt;Системы страховых&lt;br&gt;компаний&lt;/b&gt;&lt;br&gt;[Software System]&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;API страховых компаний&lt;br&gt;для получения тарифов,&lt;br&gt;андеррайтинга и оформления.&lt;br&gt;REST: создать заявку ОСАГО +&lt;br&gt;получить предложение.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="160" width="230" x="1280" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client-web" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client-web-l" connectable="0" parent="e-client-web" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Использует" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-client-ci" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="client-info">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client-ci-l" connectable="0" parent="e-client-ci" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Получение / сохранение&lt;br&gt;информации [REST]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-web-core" edge="1" parent="1" source="web" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="core-app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-web-core-l" connectable="0" parent="e-web-core" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="1. Получение тарифов [REST]&lt;br&gt;2. Создание заявок на страховки [REST]&lt;br&gt;3. &lt;b&gt;Заявка ОСАГО [REST]&lt;/b&gt;&lt;br&gt;4. &lt;b&gt;Получение предложений ОСАГО [SSE]&lt;/b&gt;" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-30" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-core-ci" edge="1" parent="1" source="core-app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="client-info">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="510" />
+              <mxPoint x="560" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-core-ci-l" connectable="0" parent="e-core-ci" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Получение / сохранение&lt;br&gt;информации о клиентах&lt;br&gt;[REST]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-payment-web" edge="1" parent="1" source="web" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-payment-web-l" connectable="0" parent="e-payment-web" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Проведение оплаты&lt;br&gt;за страховки (redirect)&lt;br&gt;[HTTP]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-partners-core" edge="1" parent="1" source="partners" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="core-app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-partners-core-l" connectable="0" parent="e-partners-core" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Оформление страховок&lt;br&gt;[REST]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-agg-insco" edge="1" parent="1" source="ins-prod-agg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="ins-companies">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-agg-insco-l" connectable="0" parent="e-agg-insco" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Получение информации&lt;br&gt;по продуктам и тарифам&lt;br&gt;[REST / SOAP / GraphQL]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-set-insco" edge="1" parent="1" source="ins-comp-set" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="ins-companies">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="805" />
+              <mxPoint x="1230" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-set-insco-l" connectable="0" parent="e-set-insco" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Передача данных для&lt;br&gt;взаиморасчётов&lt;br&gt;[REST / SOAP / GraphQL]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-core-db" edge="1" parent="1" source="core-app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="core-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-core-db-l" connectable="0" parent="e-core-db" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Работа с данными&lt;br&gt;[TCP]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-set-db" edge="1" parent="1" source="ins-comp-set" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="settlement-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-set-db-l" connectable="0" parent="e-set-db" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Работа с данными&lt;br&gt;[TCP]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-ci-db" edge="1" parent="1" source="client-info" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=11;fontFamily=Arial;" target="ci-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ci-db-l" connectable="0" parent="e-ci-db" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#333333;" value="Работа с данными&lt;br&gt;[TCP]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-agg-kafka" edge="1" parent="1" source="ins-prod-agg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D4526E;strokeWidth=2;fontSize=11;fontFamily=Arial;" target="kafka">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="985" y="650" />
+              <mxPoint x="695" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-agg-kafka-l" connectable="0" parent="e-agg-kafka" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;" value="&lt;font color=&quot;#D4526E&quot;&gt;&lt;b&gt;publish&lt;/b&gt;&lt;br&gt;products-updated&lt;br&gt;[Transactional Outbox]&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-core-kafka" edge="1" parent="1" source="cdc-core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D4526E;strokeWidth=2;fontSize=11;fontFamily=Arial;" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-core-kafka-l" connectable="0" parent="e-core-kafka" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;" value="&lt;font color=&quot;#D4526E&quot;&gt;&lt;b&gt;publish&lt;/b&gt;&lt;br&gt;insurance-policy-issued&lt;br&gt;+ products-updated&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-db-cdc" edge="1" parent="1" source="core-db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#AE4132;strokeWidth=1;dashed=1;fontSize=11;fontFamily=Arial;" target="cdc-core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-cdc-l" connectable="0" parent="e-db-cdc" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontFamily=Arial;" value="&lt;font color=&quot;#AE4132&quot;&gt;CDC читает&lt;br&gt;outbox table&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-kafka-core" edge="1" parent="1" source="kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D4526E;strokeWidth=2;fontSize=11;fontFamily=Arial;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" target="core-app">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="725" />
+              <mxPoint x="540" y="570" />
+              <mxPoint x="500" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-kafka-core-l" connectable="0" parent="e-kafka-core" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;" value="&lt;font color=&quot;#D4526E&quot;&gt;&lt;b&gt;subscribe&lt;/b&gt;&lt;br&gt;products-updated&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.3" as="geometry">
+            <mxPoint x="-45" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-kafka-set" edge="1" parent="1" source="kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D4526E;strokeWidth=2;fontSize=11;fontFamily=Arial;exitX=1;exitY=0.75;exitDx=0;exitDy=0;exitPerimeter=0;" target="ins-comp-set">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="758" />
+              <mxPoint x="840" y="805" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-kafka-set-l" connectable="0" parent="e-kafka-set" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;" value="&lt;font color=&quot;#D4526E&quot;&gt;&lt;b&gt;subscribe&lt;/b&gt;&lt;br&gt;products-updated&lt;br&gt;insurance-policy-issued&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-core-osago" edge="1" parent="1" source="core-app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23A75E;strokeWidth=2;fontSize=11;fontFamily=Arial;" target="osago-agg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="460" />
+              <mxPoint x="810" y="460" />
+              <mxPoint x="810" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-core-osago-l" connectable="0" parent="e-core-osago" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;" value="&lt;font color=&quot;#23A75E&quot;&gt;&lt;b&gt;POST&lt;/b&gt; /osago/requests&lt;br&gt;&lt;b&gt;GET&lt;/b&gt; /osago/requests/{id}/offers&lt;br&gt;[REST + SSE]&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" y="-90" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-osago-insco" edge="1" parent="1" source="osago-agg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23A75E;strokeWidth=2;fontSize=11;fontFamily=Arial;" target="ins-companies">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="300" />
+              <mxPoint x="1200" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-osago-insco-l" connectable="0" parent="e-osago-insco" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;" value="&lt;font color=&quot;#23A75E&quot;&gt;&lt;b&gt;POST&lt;/b&gt; создать заявку ОСАГО&lt;br&gt;&lt;b&gt;GET&lt;/b&gt; получить предложение&lt;br&gt;[REST] (polling, max 60 сек)&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pat-timeout-osago" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=quota" value="" vertex="1">
+          <mxGeometry height="34" width="36" x="1150" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="pat-timeout-osago-l" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" value="&lt;font style=&quot;font-size:10px;font-family:Arial;&quot;&gt;Timeout&lt;br&gt;60 сек&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="60" x="1140" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="pat-retry-osago" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=deploy" value="" vertex="1">
+          <mxGeometry height="34" width="36" x="1150" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="pat-retry-osago-l" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" value="&lt;font style=&quot;font-size:10px;font-family:Arial;&quot;&gt;Retry&lt;/font&gt;" vertex="1">
+          <mxGeometry height="24" width="46" x="1145" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="pat-cb-osago" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=c_role" value="" vertex="1">
+          <mxGeometry height="34" width="36" x="1150" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="pat-cb-osago-l" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" value="&lt;font style=&quot;font-size:10px;font-family:Arial;&quot;&gt;Circuit&lt;br&gt;Breaker&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="62" x="1137" y="397" as="geometry" />
+        </mxCell>
+        <mxCell id="pat-timeout-core" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=quota" value="" vertex="1">
+          <mxGeometry height="34" width="36" x="770" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="pat-timeout-core-l" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" value="&lt;font style=&quot;font-size:10px;font-family:Arial;&quot;&gt;Timeout&lt;br&gt;65 сек&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="60" x="760" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="pat-rl-partners" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=job" value="" vertex="1">
+          <mxGeometry height="34" width="36" x="228" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="pat-rl-partners-l" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" value="&lt;font style=&quot;font-size:10px;font-family:Arial;&quot;&gt;Rate&lt;br&gt;Limiter&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="50" x="222" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;dashed=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="190" width="230" x="1350" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontFamily=Arial;" value="&lt;b&gt;Паттерны отказоустойчивости&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="220" x="1355" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-timeout-icon" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=quota" value="" vertex="1">
+          <mxGeometry height="28" width="30" x="1365" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-timeout-text" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;fontFamily=Arial;" value="Timeout" vertex="1">
+          <mxGeometry height="28" width="64" x="1400" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-retry-icon" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=deploy" value="" vertex="1">
+          <mxGeometry height="28" width="30" x="1365" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-retry-text" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;fontFamily=Arial;" value="Retry" vertex="1">
+          <mxGeometry height="28" width="44" x="1400" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-rl-icon" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=job" value="" vertex="1">
+          <mxGeometry height="28" width="30" x="1365" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-rl-text" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;fontFamily=Arial;" value="Rate Limiter" vertex="1">
+          <mxGeometry height="28" width="84" x="1400" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-cb-icon" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=c_role" value="" vertex="1">
+          <mxGeometry height="28" width="30" x="1365" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-cb-text" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;fontFamily=Arial;" value="Circuit Breaker" vertex="1">
+          <mxGeometry height="28" width="104" x="1400" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="comment-patterns" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;spacingRight=5;" value="&lt;font style=&quot;font-size: 12px; font-family: Arial; color: rgb(51, 51, 51);&quot;&gt;&lt;b&gt;Паттерны отказоустойчивости&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;osago-aggregator → СК:&lt;/b&gt;&lt;br&gt;- Timeout 60 сек (бизнес-требование)&lt;br&gt;- Retry при transient errors (503, сетевые сбои)&lt;br&gt;- Circuit Breaker: если СК стабильно не отвечает —&lt;br&gt;&amp;nbsp;&amp;nbsp;не тратим ресурсы, fallback «СК недоступна»&lt;br&gt;&lt;br&gt;&lt;b&gt;core-app → osago-aggregator:&lt;/b&gt;&lt;br&gt;- Timeout 65 сек (запас для завершения опроса)&lt;br&gt;&lt;br&gt;&lt;b&gt;Партнёры → core-app:&lt;/b&gt;&lt;br&gt;- Rate Limiter (защита от перегрузки, SLA)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="230" width="380" x="90" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="comment-no-db" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;spacingRight=5;" value="&lt;font style=&quot;font-size: 12px; font-family: Arial; color: rgb(51, 51, 51);&quot;&gt;&lt;b&gt;osago-aggregator: без хранилища&lt;/b&gt;&lt;br&gt;&lt;br&gt;Каждый инстанс обрабатывает запрос целиком&lt;br&gt;(stateful на время запроса, ~60 сек max).&lt;br&gt;Данные живут только в памяти на время опроса.&lt;br&gt;&lt;br&gt;При падении инстанса — SSE-соединение рвётся,&lt;br&gt;клиент делает retry и попадает на другой инстанс.&lt;br&gt;&lt;br&gt;Нет необходимости в Redis/БД при 2500 одновременных&lt;br&gt;пользователях (допустимый объём in-memory).&lt;/font&gt;" vertex="1">
+          <mxGeometry height="190" width="380" x="90" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="comment-outbox" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;spacingRight=5;" value="&lt;font style=&quot;font-size: 12px; font-family: Arial; color: rgb(51, 51, 51);&quot;&gt;&lt;b&gt;Transactional Outbox&lt;/b&gt;&lt;br&gt;&lt;br&gt;core-app пишет событие в таблицу outbox&lt;br&gt;в рамках одной транзакции с основными данными.&lt;br&gt;Debezium (CDC) читает outbox и публикует в Kafka.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="120" width="310" x="91" y="1360" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

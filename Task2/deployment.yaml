@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scaletestapp
+  labels:
+    app: scaletestapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scaletestapp
+  template:
+    metadata:
+      labels:
+        app: scaletestapp
+    spec:
+      containers:
+        - name: scaletestapp
+          image: ghcr.io/yandex-practicum/scaletestapp:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              # 20Mi по заданию, снижено до 3Mi для демонстрации HPA на ARM Mac
+              # (нативный ARM-образ потребляет ~2Mi, при request=3Mi утилизация ~66%)
+              memory: "3Mi"
+            limits:
+              # 30Mi по заданию, увеличено из-за ARM Mac (нативная сборка, overhead минимален)
+              memory: "128Mi"

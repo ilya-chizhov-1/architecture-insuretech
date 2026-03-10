@@ -1,0 +1,61 @@
+=== HPA scaling results (test 2) ===
+Date: Tue Mar 10 17:09:49 CET 2026
+
+--- HPA Status ---
+NAME           REFERENCE                 TARGETS           MINPODS   MAXPODS   REPLICAS   AGE
+scaletestapp   Deployment/scaletestapp   memory: 60%/80%   1         10        10         26m
+
+--- Pods (10 replicas, scaled from 1) ---
+NAME                            READY   STATUS    RESTARTS   AGE
+scaletestapp-688db49d89-29x49   1/1     Running   0          3m11s
+scaletestapp-688db49d89-9wfxc   1/1     Running   0          3m26s
+scaletestapp-688db49d89-bc95z   1/1     Running   0          3m11s
+scaletestapp-688db49d89-fcv2r   1/1     Running   0          3m26s
+scaletestapp-688db49d89-nm8qq   1/1     Running   0          15m
+scaletestapp-688db49d89-pzmht   1/1     Running   0          3m41s
+scaletestapp-688db49d89-sdl9p   1/1     Running   0          3m41s
+scaletestapp-688db49d89-szgct   1/1     Running   0          3m41s
+scaletestapp-688db49d89-vrnhn   1/1     Running   0          3m26s
+scaletestapp-688db49d89-ztlnd   1/1     Running   0          3m26s
+
+--- Resource usage ---
+NAME                            CPU(cores)   MEMORY(bytes)   
+scaletestapp-688db49d89-29x49   1m           1Mi             
+scaletestapp-688db49d89-9wfxc   1m           1Mi             
+scaletestapp-688db49d89-bc95z   1m           1Mi             
+scaletestapp-688db49d89-fcv2r   1m           1Mi             
+scaletestapp-688db49d89-nm8qq   1m           4Mi             
+scaletestapp-688db49d89-pzmht   1m           1Mi             
+scaletestapp-688db49d89-sdl9p   1m           1Mi             
+scaletestapp-688db49d89-szgct   1m           1Mi             
+scaletestapp-688db49d89-vrnhn   1m           1Mi             
+scaletestapp-688db49d89-ztlnd   1m           1Mi             
+
+--- HPA events ---
+Name:                                                     scaletestapp
+Namespace:                                                default
+Labels:                                                   <none>
+Annotations:                                              <none>
+CreationTimestamp:                                        Tue, 10 Mar 2026 16:43:06 +0100
+Reference:                                                Deployment/scaletestapp
+Metrics:                                                  ( current / target )
+  resource memory on pods  (as a percentage of request):  60% (1905459200m) / 80%
+Min replicas:                                             1
+Max replicas:                                             10
+Deployment pods:                                          10 current / 10 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas      the desired replica count is more than the maximum replica count
+Events:
+  Type     Reason                        Age                  From                       Message
+  ----     ------                        ----                 ----                       -------
+  Warning  FailedGetResourceMetric       15m (x8 over 26m)    horizontal-pod-autoscaler  failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  15m (x8 over 26m)    horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get memory resource metric value: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+  Normal   SuccessfulRescale             15m                  horizontal-pod-autoscaler  New size: 7; reason: memory resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             14m                  horizontal-pod-autoscaler  New size: 10; reason: memory resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             3m41s (x2 over 15m)  horizontal-pod-autoscaler  New size: 4; reason: memory resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             3m26s                horizontal-pod-autoscaler  New size: 8; reason:
+  Normal   SuccessfulRescale             3m11s                horizontal-pod-autoscaler  New size: 10; reason:
